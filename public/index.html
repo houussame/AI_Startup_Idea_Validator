@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Startup Idea Validator</title>
+  <meta name="description" content="Validate your startup idea with AI-powered analysis. Get professional feedback on market potential, competitive landscape, risks, and an MVP roadmap." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">IdeaValidator <span class="logo-badge">AI</span></span>
+      </div>
+      <nav class="header-nav">
+        <span class="nav-tag">Powered by Groq + LLaMA 3</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-pill">🚀 AI-Powered Startup Intelligence</div>
+    <h1 class="hero-title">Validate Your Startup Idea<br /><span class="gradient-text">Before You Build It</span></h1>
+    <p class="hero-sub">Get professional-grade feedback from an AI venture capitalist. Analyze market potential, risks, competitive landscape, and a step-by-step MVP roadmap — in seconds.</p>
+  </section>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- Form Card -->
+    <section class="card form-card" id="form-section">
+      <div class="card-header">
+        <h2 class="card-title">Describe Your Startup</h2>
+        <p class="card-subtitle">Fill in the details below and let AI do the heavy lifting.</p>
+      </div>
+
+      <form id="validator-form" novalidate>
+
+        <div class="form-group">
+          <label for="idea" class="form-label">
+            <span class="label-icon">💡</span> Startup Idea
+            <span class="required">*</span>
+          </label>
+          <textarea
+            id="idea"
+            name="idea"
+            class="form-textarea"
+            placeholder="Describe your startup idea in detail. What does it do? How does it work? What makes it unique?"
+            rows="4"
+            required
+          ></textarea>
+          <div class="field-error" id="idea-error"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="market" class="form-label">
+              <span class="label-icon">🎯</span> Target Market
+              <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="market"
+              name="market"
+              class="form-input"
+              placeholder="e.g. Small business owners, Gen Z consumers, B2B SaaS companies"
+              required
+            />
+            <div class="field-error" id="market-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="problem" class="form-label">
+              <span class="label-icon">🔍</span> Problem Being Solved
+              <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="problem"
+              name="problem"
+              class="form-input"
+              placeholder="e.g. Time-consuming manual data entry, lack of affordable design tools"
+              required
+            />
+            <div class="field-error" id="problem-error"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="revenue" class="form-label">
+            <span class="label-icon">💰</span> Revenue Model
+            <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="revenue"
+            name="revenue"
+            class="form-input"
+            placeholder="e.g. SaaS subscription $29/month, freemium with premium tiers, marketplace commission 10%"
+            required
+          />
+          <div class="field-error" id="revenue-error"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="budget" class="form-label">
+              <span class="label-icon">📊</span> Budget Range
+              <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="budget" name="budget" class="form-select" required>
+                <option value="" disabled selected>Select budget range</option>
+                <option value="Low ($0 - $10,000)">Low ($0 – $10,000)</option>
+                <option value="Medium ($10,000 - $100,000)">Medium ($10k – $100k)</option>
+                <option value="High ($100,000+)">High ($100k+)</option>
+              </select>
+            </div>
+            <div class="field-error" id="budget-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="skillLevel" class="form-label">
+              <span class="label-icon">⚡</span> Technical Skill Level
+              <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="skillLevel" name="skillLevel" class="form-select" required>
+                <option value="" disabled selected>Select skill level</option>
+                <option value="Beginner (No/minimal coding experience)">Beginner (No/minimal coding)</option>
+                <option value="Intermediate (Some technical background)">Intermediate (Some tech background)</option>
+                <option value="Advanced (Strong engineering background)">Advanced (Strong engineering)</option>
+              </select>
+            </div>
+            <div class="field-error" id="skillLevel-error"></div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <span class="btn-text">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="white"/>
+              </svg>
+              Validate My Startup Idea
+            </span>
+            <span class="btn-loading" style="display:none;">
+              <span class="spinner-sm"></span>
+              Analyzing with AI...
+            </span>
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Loading State -->
+    <section class="loading-section" id="loading-section" style="display:none;">
+      <div class="loading-card">
+        <div class="loading-spinner"></div>
+        <h3 class="loading-title">Analyzing Your Startup Idea</h3>
+        <p class="loading-sub">Our AI advisor is reviewing your submission across 8 dimensions...</p>
+        <div class="loading-steps" id="loading-steps">
+          <div class="loading-step active" id="step-1">
+            <span class="step-dot"></span>
+            <span>Evaluating market potential</span>
+          </div>
+          <div class="loading-step" id="step-2">
+            <span class="step-dot"></span>
+            <span>Mapping competitive landscape</span>
+          </div>
+          <div class="loading-step" id="step-3">
+            <span class="step-dot"></span>
+            <span>Identifying risks & challenges</span>
+          </div>
+          <div class="loading-step" id="step-4">
+            <span class="step-dot"></span>
+            <span>Building MVP roadmap</span>
+          </div>
+          <div class="loading-step" id="step-5">
+            <span class="step-dot"></span>
+            <span>Generating verdict</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error Banner -->
+    <div class="error-banner" id="error-banner" style="display:none;">
+      <div class="error-icon">⚠️</div>
+      <div class="error-message" id="error-message"></div>
+      <button class="error-close" onclick="dismissError()">✕</button>
+    </div>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section" style="display:none;">
+
+      <!-- Results Header -->
+      <div class="results-header">
+        <div class="results-header-left">
+          <h2 class="results-title">Validation Report</h2>
+          <p class="results-meta" id="results-meta"></p>
+        </div>
+        <button class="new-analysis-btn" id="new-analysis-btn">
+          + New Analysis
+        </button>
+      </div>
+
+      <!-- Verdict Banner -->
+      <div class="verdict-banner" id="verdict-banner">
+        <div class="verdict-icon" id="verdict-icon"></div>
+        <div class="verdict-text">
+          <div class="verdict-label">AI Verdict</div>
+          <div class="verdict-value" id="verdict-value"></div>
+        </div>
+      </div>
+
+      <!-- Analysis Content -->
+      <div class="analysis-content" id="analysis-content"></div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Built with ❤️ using <strong>Groq API</strong> + <strong>LLaMA 3 70B</strong></p>
+    <p class="footer-sub">AI analysis is for informational purposes only. Always conduct your own due diligence.</p>
+  </footer>
+
+  <!-- marked.js for markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
